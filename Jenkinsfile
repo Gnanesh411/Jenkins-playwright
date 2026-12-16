@@ -61,6 +61,7 @@ pipeline {
           <p><b>Status:</b> ${currentBuild.currentResult}</p>
           <p><a href="${env.BUILD_URL}">Open Jenkins Build</a></p>
         """,
+        recipientProviders: [requestor()],
         mimeType: 'text/html'
       )
     }
