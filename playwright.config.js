@@ -49,7 +49,7 @@ export default defineConfig({
       use: { browserName: 'chromium',
         channel:'chrome',
         viewport:null,
-        headless: false,
+        headless: process.env.CI === '1',
         launchOptions: {
       args: ['--start-maximized'],
          },
