@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:jenkins:smoke": "playwright test tests/grouping.spec.js --grep \"Test3\" --project=chromium"
+    "test:jenkins:smoke": "playwright test tests/Pomtest.spec.js --project=chromium"
   },
   "keywords": [],
   "author": "",
