@@ -10,8 +10,8 @@ exports.CartPage = class CartPage {
             console.log(await product.textContent())
             if(productName === await product.textContent()) {
                 return true
-                break
             }
         }
+        return false
     }
 }

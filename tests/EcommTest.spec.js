@@ -1,15 +1,12 @@
-import {test, expect} from '@playwright/test';
-import { HomePage } from '../POM/HomePage';
-import { CartPage } from '../POM/CartPage';
+import { expect } from '@playwright/test';
+import { test } from './PomFixture';
 
-test('E-commerce site test', async ({ page }) => {
+test('E-commerce site test', async ({ homePage, cartPage }) => {
   // Navigate to the e-commerce site
-  const hp = new HomePage(page);
-  await hp.navigateToHomePage();
-  await hp.getProductList('Laptop Pro');
+  await homePage.navigateToHomePage();
+  await homePage.getProductList('Laptop Pro');
 
-  const cp = new CartPage(page);
-  await cp.navigateToCart();
-  const isProductInCart = await cp.checkProductInCart('Laptop Pro');
+  await cartPage.navigateToCart();
+  const isProductInCart = await cartPage.checkProductInCart('Laptop Pro');
   expect(isProductInCart).toBe(true);
-})
+});
