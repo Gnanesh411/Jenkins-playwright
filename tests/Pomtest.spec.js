@@ -1,7 +1,7 @@
-import {expect} from '@playwright/test'
-import {test} from './PomTestFixture'
+import { expect } from '@playwright/test'
+import { test } from './PomTestFixture'
 
-test('Pom Test',async({authenticatedPage,homePage,cartPage})=>{
+test('Pom Test', async ({ authenticatedPage, homePage, cartPage }) => {
 
     /*/// with out POM //////
     await page.goto('https://www.demoblaze.com/index.html')
@@ -10,8 +10,8 @@ test('Pom Test',async({authenticatedPage,homePage,cartPage})=>{
     await page.locator('#loginpassword').fill('test@123')
     await page.locator('//button[normalize-space()="Log in"]').click()
     */
+    //Login Page
     await authenticatedPage.waitForTimeout(5000)
-
     //Home page
     await homePage.addProductToCart('Samsung galaxy s6')
     await authenticatedPage.waitForTimeout(5000)
@@ -21,5 +21,4 @@ test('Pom Test',async({authenticatedPage,homePage,cartPage})=>{
     await authenticatedPage.waitForTimeout(5000)
     const isProductAvailableInCart = await cartPage.checkProductInCart('Samsung galaxy s6')
     expect(isProductAvailableInCart).toBe(true)
-
 })
